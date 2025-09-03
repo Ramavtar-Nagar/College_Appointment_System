@@ -123,10 +123,10 @@ describe('College Appointment System E2E User Flow', () => {
 
   it('3. Professor P1 specifies which time slots he is free for appointments.', async () => {
     console.log('\n--- Step 3: Professor P1 sets availability ---');
-    const startTimeT1 = getFutureDate(1, 0); // 1 hour from now, on the hour
-    const endTimeT1 = getFutureDate(1, 30); // 1 hour 30 mins from now
-    const startTimeT2 = getFutureDate(2, 0); // 2 hours from now
-    const endTimeT2 = getFutureDate(2, 30); // 2 hours 30 mins from now
+    const startTimeT1 = getFutureDate(1, 0);
+    const endTimeT1 = getFutureDate(1, 30);
+    const startTimeT2 = getFutureDate(2, 0);
+    const endTimeT2 = getFutureDate(2, 30);
 
     // Professor P1 sets availability T1
     const resT1 = await request(app)

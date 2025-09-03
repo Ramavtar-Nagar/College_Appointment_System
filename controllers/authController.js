@@ -2,7 +2,7 @@
 // This file contains the complete logic for user Registration and Login
 
 const bcrypt = require('bcryptjs');
-const jsonWebToken = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 // @route POST api/auth/register
@@ -14,6 +14,7 @@ exports.registerUser = async(req, res) => {
 
     try {
         let user = await User.findOne({ email });
+
         if (user){
             return res.status(400).json({
                 msg: 'This User Already Exists'
@@ -38,7 +39,7 @@ exports.registerUser = async(req, res) => {
             }
         };
 
-        jsonWebToken.sign(
+        jwt.sign(
             payload,
             process.env.JWT_SECRET,
             // Setting time for token expiry as 5 hours
@@ -86,7 +87,7 @@ exports.loginUser = async (req, res) => {
             }
         };
 
-        jsonWebToken.sign(
+        jwt.sign(
             payload,
             process.env.JWT_SECRET,
             // Setting time for token expiry as 5 hours
@@ -117,3 +118,4 @@ exports.getAuthenticatedUser = async ( req, res) => {
         res.status(500).send("server Error");
     }
 };
+
